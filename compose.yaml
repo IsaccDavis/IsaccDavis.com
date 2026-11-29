@@ -1,6 +1,6 @@
 services:
   web-root:
-    build: .
+    image: ghcr.io/isaccdavis/isaccdavis.com:latest
     ports: ["443:3000"]
     volumes:
       - ../certificates:/certificates:ro
