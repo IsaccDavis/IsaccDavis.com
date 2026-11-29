@@ -1,7 +1,9 @@
 services:
   web-root:
     build: .
-    ports: ["80:3000"]
+    ports: ["443:3000"]
+    volumes:
+      - ../certificates:/certificates:ro
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
