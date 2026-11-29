@@ -4,6 +4,8 @@ LABEL authors="Isacc"
 USER node
 WORKDIR /app
 
+COPY --chown=node:node app.js ./
+
 EXPOSE 3000
 
-CMD ["node", "--eval", "require('http').createServer((_, res) => res.end('ok\\n')).listen(3000, '0.0.0.0')"]
+CMD ["node", "app.js"]
