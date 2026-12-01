@@ -7,7 +7,7 @@ const certificates = {
 };
 
 https
-	.createServer(certificates, (req, res) => {
+	.createServer(certificates, (/** @type {} */_, /** @type {Response}*/ res) => {
 		res.writeHead(200, { 'Content-Type': 'text/plain' });
 		res.end(':)');
 	})
