@@ -1,17 +1,17 @@
 {
-  "name": "isaccdavis.com",
-  "version": "0.0.1",
-  "description": "Website for IsaccDavis.com",
-  "main": "app.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/IsaccDavis/IsaccDavis.com.git"
-  },
-  "author": "Isacc",
-  "license": "UNLICENSED",
-  "bugs": {
-    "url": "https://github.com/IsaccDavis/IsaccDavis.com/issues"
-  },
-  "homepage": "https://IsaccDavis.com",
+	"name": "isaccdavis.com",
+	"version": "0.0.1",
+	"description": "Website for IsaccDavis.com",
+	"main": "app.js",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/IsaccDavis/IsaccDavis.com.git"
+	},
+	"author": "Isacc",
+	"license": "UNLICENSED",
+	"bugs": {
+		"url": "https://github.com/IsaccDavis/IsaccDavis.com/issues"
+	},
+	"homepage": "https://IsaccDavis.com",
 	"type": "module"
 }
