@@ -13,5 +13,8 @@
 		"url": "https://github.com/IsaccDavis/IsaccDavis.com/issues"
 	},
 	"homepage": "https://IsaccDavis.com",
-	"type": "module"
+	"type": "module",
+	"dependencies": {
+		"stripe": "^23.2.0"
+	}
 }
