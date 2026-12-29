@@ -40,15 +40,15 @@ https
 						forwardedResponse.pipe(response);
 					}
 				).on('error', _ => {
-					writeToResponse(response, 502, "Bad Gateway");
+					writeToResponse(response, 502, "Bad Gateway\n");
 				});
 
 				request.pipe(forwardedRequest);
 			} else {
-				writeToResponse(response, 405, "Method Not Allowed");
+				writeToResponse(response, 405, "Method Not Allowed\n");
 			}
 		} else {
-			writeToResponse(response, 200, ":o");
+			writeToResponse(response, 200, ":o\n");
 		}
 	})
 	.listen(3000, '0.0.0.0');
