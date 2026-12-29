@@ -2,8 +2,7 @@ import http from 'node:http';
 import https from 'node:https';
 import fs from 'node:fs';
 
-const DOCO_CD_WEBHOOK_PATH = '/v1/webhook';
-const DOCO_CD_WEBHOOK_PORT = 80;
+const DOCO_CD_WEBHOOK = new URL(`http://doco-cd:80/v1/webhook`);
 
 const certificates = {
 	key: fs.readFileSync('/certificates/origin.key'),
@@ -21,17 +20,17 @@ https
 	.createServer(certificates, (/** @type {Request} */request, /** @type {Response}*/ response) => {
 		const url = new URL(request.url ?? '/', `https://${request.headers.host ?? `localhost`}`);
 
-		if (url.pathname === DOCO_CD_WEBHOOK_PATH) {
+		if (url.pathname === DOCO_CD_WEBHOOK.pathname) {
 			if (request.method === 'POST') {
 				const forwardedRequest = http.request(
 					{
-						host: 'localhost',
-						port: DOCO_CD_WEBHOOK_PORT,
+						host: DOCO_CD_WEBHOOK.host,
+						port: DOCO_CD_WEBHOOK.port,
 						path: request.url,
 						method: request.method,
 						headers: {
 							...request.headers,
-							host: `localhost:${DOCO_CD_WEBHOOK_PORT}`,
+							host: `${DOCO_CD_WEBHOOK.host}:${DOCO_CD_WEBHOOK.port}`,
 							'x-forwarded-for': request.socket.remoteAddress ?? '',
 							'x-forwarded-proto': 'https',
 						},
